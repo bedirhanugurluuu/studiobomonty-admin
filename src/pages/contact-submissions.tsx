@@ -4,6 +4,7 @@ import PageLayout from '../components/common/PageLayout';
 import DataTable from '../components/common/DataTable';
 import Swal from 'sweetalert2';
 import { API_BASE_URL } from '../config/api';
+import { getAdminAuthHeaders } from '../utils/adminApi';
 
 interface ContactSubmission {
   id: string;
@@ -65,9 +66,7 @@ export default function ContactSubmissionsPage() {
       
       const response = await fetch(apiUrl, {
         method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: await getAdminAuthHeaders(),
       });
       
       // Check if response is JSON
@@ -136,9 +135,7 @@ export default function ContactSubmissionsPage() {
     try {
       const response = await fetch(`${API_BASE_URL}/contact-submissions?id=${id}`, {
         method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: await getAdminAuthHeaders(),
         body: JSON.stringify({ is_read: !isRead }),
       });
 
@@ -186,6 +183,7 @@ export default function ContactSubmissionsPage() {
       try {
         const response = await fetch(`${API_BASE_URL}/contact-submissions?id=${id}`, {
           method: 'DELETE',
+          headers: await getAdminAuthHeaders(false),
         });
 
         if (!response.ok) {

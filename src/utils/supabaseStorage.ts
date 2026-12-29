@@ -1,6 +1,7 @@
 import { supabase } from '../config/supabase'
 import { supabaseAdmin } from '../config/supabaseAdmin'
 import { API_BASE_URL } from '../config/api'
+import { getAdminAuthHeaders } from './adminApi'
 
 // Supabase Storage utility functions
 export const storageUtils = {
@@ -228,9 +229,7 @@ export const storageUtils = {
       // Call API to upload temp image
       const response = await fetch(`${API_BASE_URL}/news/upload-temp-image`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: await getAdminAuthHeaders(),
         body: JSON.stringify({
           file: base64,
           fileName: fileName
@@ -262,9 +261,7 @@ export const storageUtils = {
     try {
       const response = await fetch(`${API_BASE_URL}/news/move-temp-images`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: await getAdminAuthHeaders(),
         body: JSON.stringify({
           content,
           journalId: journalId.toString()
