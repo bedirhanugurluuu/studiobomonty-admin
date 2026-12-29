@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { api } from '../../utils/api';
 import Swal from 'sweetalert2';
+import { Link } from 'react-router-dom';
 import { useBreadcrumb } from '../../contexts/BreadcrumbContext';
 import PageLayout from '../../components/common/PageLayout';
 import DataTable from '../../components/common/DataTable';
@@ -173,6 +174,10 @@ export default function GalleryItemsListPage() {
       newUrl="/admin/gallery-items/new"
       newButtonText="Yeni Gallery Item"
     >
+      <Link to="/admin/gallery-items/bulk" className="inline-block mb-6 text-blue-700 hover:underline">
+        Birden fazla fotoğrafı toplu yükle
+      </Link>
+
       {/* Search and Sort Controls */}
       <div className="mb-6 bg-white rounded-lg shadow-md p-4">
         <div className="flex flex-col md:flex-row gap-4">

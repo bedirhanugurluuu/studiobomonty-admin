@@ -41,6 +41,7 @@ import ProjectTabsNewPage from "./pages/project-tabs/new";
 import ProjectTabsEditPage from "./pages/project-tabs/edit";
 import GalleryItemsListPage from "./pages/gallery-items/index";
 import GalleryItemsNewPage from "./pages/gallery-items/new";
+import GalleryItemsBulkPage from "./pages/gallery-items/bulk";
 import GalleryItemsEditPage from "./pages/gallery-items/edit";
 
 export default function App() {
@@ -69,6 +70,7 @@ export default function App() {
               <Route path="project-tabs/new" element={<ProjectTabsNewPage />} />
               <Route path="project-tabs/edit/:id" element={<ProjectTabsEditPage />} />
               <Route path="gallery-items" element={<GalleryItemsListPage />} />
+              <Route path="gallery-items/bulk" element={<GalleryItemsBulkPage />} />
               <Route path="gallery-items/new" element={<GalleryItemsNewPage />} />
               <Route path="gallery-items/edit/:id" element={<GalleryItemsEditPage />} />
               <Route path="intro-banners" element={<IntroBannersPage />} />
