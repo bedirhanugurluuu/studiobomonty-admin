@@ -18,6 +18,13 @@ Bu proje Vercel'de ayrı bir proje olarak deploy edilir.
 Vercel dashboard'da şu environment variable'ları ekleyin:
 
 
+## 🖼️ Toplu fotoğraf yükleme
+
+- **Archive**: Gallery Items sayfasındaki toplu yükleme (`/admin/gallery-items/bulk`). Listeye her satırda `dosya | başlık | açıklama` yapıştırılabilir.
+- **Proje galerisi**: Proje düzenleme sayfasında birden çok fotoğraf birlikte seçilir.
+
+Fotoğraflar dosya adındaki numaraya göre sıralanır.
+
 ## 📦 Development
 
 ```bash
