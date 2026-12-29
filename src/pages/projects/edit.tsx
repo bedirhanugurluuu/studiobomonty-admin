@@ -6,6 +6,7 @@ import { getImageUrl, getFallbackImageUrl } from "../../utils/imageUtils";
 import { storageUtils } from "../../utils/supabaseStorage";
 import { Project } from "../../types/Project";
 import Swal from "sweetalert2";
+import BulkGalleryUpload from "../../components/projects/BulkGalleryUpload";
 import { FormLayout } from "../../components/common/PageLayout";
 import { FormInput, FormTextarea, FormFileInput, FormSelect, FormCheckbox, FormButton, FormActions, FormMultiSelect } from "../../components/common/FormComponents";
 
@@ -359,6 +360,17 @@ const ProjectsEditPage = () => {
         text: "Galeri yüklenirken hata oluştu.",
       });
     }
+  };
+
+  const handleBulkUploaded = (items: any[]) => {
+    setGallery((prev) => [...prev, ...items]);
+    setGalleryOrderValues((prev) => ({
+      ...prev,
+      ...Object.fromEntries(items.map((item) => [String(item.id), item.sort ?? 0])),
+    }));
+    // Açık tekli yükleme alanının sırası artık dolu olabilir
+    setUploadMode(null);
+    setSlotFiles({});
   };
 
   const handleAddTeamMember = async () => {
@@ -930,6 +942,12 @@ const ProjectsEditPage = () => {
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-4">
         <div>
+          <BulkGalleryUpload
+            projectId={id!}
+            startOrder={Math.max(getCurrentMaxGalleryOrder() + 1, 0)}
+            onUploaded={handleBulkUploaded}
+          />
+
           <div className="flex flex-wrap gap-3 mb-4">
             <FormButton
               type="button"
